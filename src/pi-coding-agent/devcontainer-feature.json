@@ -1,0 +1,104 @@
+{
+    "name": "Pi Coding Agent",
+    "id": "pi-coding-agent",
+    "version": "0.1.0",
+    "documentationURL": "https://github.com/RodriBus/devcontainer-features/tree/main/src/pi-coding-agent",
+    "description": "Installs Pi with npm and optionally synchronizes selected Pi configuration into the dev container at startup.",
+    "mounts": [
+        {
+            "source": "pi-coding-agent-sessions-${devcontainerId}",
+            "target": "/mnt/pi-coding-agent-managed-sessions",
+            "type": "volume"
+        }
+    ],
+    "keywords": [
+        "pi",
+        "agent",
+        "ai",
+        "coding"
+    ],
+    "options": {
+        "version": {
+            "type": "string",
+            "proposals": [
+                "latest",
+                "0.75.1",
+                "0.75.0",
+                "0.74.1",
+                "0.74.0"
+            ],
+            "default": "latest",
+            "description": "Version of @earendil-works/pi-coding-agent to install."
+        },
+        "configImportRoot": {
+            "type": "string",
+            "default": "/mnt/pi-coding-agent-import",
+            "description": "In-container staging root from which selected Pi configuration files are copied at startup."
+        },
+        "mapAllConfigurations": {
+            "type": "boolean",
+            "default": false,
+            "description": "Import all supported Pi configuration files and directories from configImportRoot. When enabled, individual map* options are ignored and a warning is logged if any are also set."
+        },
+        "mapAuth": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy auth.json from the import root into ~/.pi/agent/auth.json if the source exists and is newer."
+        },
+        "mapSettings": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy settings.json from the import root into ~/.pi/agent/settings.json if the source exists and is newer."
+        },
+        "mapKeybindings": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy keybindings.json from the import root into ~/.pi/agent/keybindings.json if the source exists and is newer."
+        },
+        "mapSkills": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy the skills directory from the import root into ~/.pi/agent/skills using copy-if-newer behavior."
+        },
+        "mapPrompts": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy the prompts directory from the import root into ~/.pi/agent/prompts using copy-if-newer behavior."
+        },
+        "mapThemes": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy the themes directory from the import root into ~/.pi/agent/themes using copy-if-newer behavior."
+        },
+        "mapExtensions": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy the extensions directory from the import root into ~/.pi/agent/extensions using copy-if-newer behavior."
+        },
+        "mapModels": {
+            "type": "boolean",
+            "default": false,
+            "description": "Copy models.json from the import root into ~/.pi/agent/models.json if the source exists and is newer."
+        },
+        "sessionPersistenceMode": {
+            "type": "string",
+            "enum": [
+                "none",
+                "bind",
+                "volume"
+            ],
+            "default": "none",
+            "description": "Use a user-managed bind mount or a feature-managed named volume as Pi session storage. Volume mode mounts a per-devcontainer named volume automatically."
+        },
+        "sessionStoragePath": {
+            "type": "string",
+            "default": "/mnt/pi-coding-agent-sessions",
+            "description": "Mounted in-container path to use as live Pi session storage when sessionPersistenceMode is bind. Ignored when sessionPersistenceMode is volume."
+        }
+    },
+    "postStartCommand": "/usr/local/share/pi-coding-agent-feature/post-start.sh",
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils",
+        "ghcr.io/devcontainers/features/node"
+    ]
+}
