@@ -103,7 +103,7 @@ copy_directory_if_newer() {
     fi
 
     mkdir -p "${target_path}"
-    cp -au "${source_path}/." "${target_path}/"
+    cp -dRu --preserve=mode,timestamps "${source_path}/." "${target_path}/"
     log "Imported ${label}."
 }
 
@@ -181,7 +181,7 @@ sync_extension_packages_if_needed() {
     local map_all=false
     local settings_path="${PI_AGENT_DIR}/settings.json"
     local state_dir="${PI_AGENT_DIR}/.pi-coding-agent-feature"
-    local state_file="${state_dir}/settings-package-sync.sha256"
+    local state_file="${state_dir}/settings-package-sync.hash"
     local settings_hash=""
     local previous_hash=""
 

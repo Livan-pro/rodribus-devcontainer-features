@@ -4,10 +4,10 @@ set -euo pipefail
 
 source dev-container-features-test-lib
 
-expected_version="$(curl -fsSL --retry 3 --retry-delay 2 https://pi.dev/api/latest-version | sed -n 's/.*"version":"\([^"]*\)".*/\1/p')"
+expected_version="$(npm view @earendil-works/pi-coding-agent version 2>/dev/null | tr -d '\r\n')"
 
 if [[ -z "${expected_version}" ]]; then
-	echo "Failed to determine the latest Pi version from https://pi.dev/api/latest-version" >&2
+	echo "Failed to determine the latest Pi version from npm metadata" >&2
 	exit 1
 fi
 
