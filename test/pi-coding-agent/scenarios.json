@@ -1,0 +1,124 @@
+{
+    "latest_with_node": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {}
+        },
+        "remoteUser": "root"
+    },
+    "settings_helper": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {}
+        },
+        "remoteUser": "root"
+    },
+    "pinned_version": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {
+                "version": "0.75.1"
+            }
+        },
+        "remoteUser": "root"
+    },
+    "non_root_imports": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/common-utils:2": {
+                "installZsh": false,
+                "installOhMyZsh": false,
+                "upgradePackages": false,
+                "username": "vscode"
+            },
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {
+                "configImportRoot": "/mnt/pi-coding-agent-import",
+                "mapAllConfigurations": true,
+                "mapAuth": true,
+                "mapSettings": true
+            }
+        },
+        "remoteUser": "vscode"
+    },
+    "copy_if_newer": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {
+                "configImportRoot": "/mnt/pi-coding-agent-import",
+                "mapAuth": true,
+                "mapSettings": true,
+                "mapThemes": true,
+                "mapExtensions": true
+            }
+        },
+        "remoteUser": "root"
+    },
+    "settings_package_sync": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {
+                "configImportRoot": "/mnt/pi-coding-agent-import",
+                "mapSettings": true
+            }
+        },
+        "remoteUser": "root"
+    },
+    "session_bind": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {
+                "configImportRoot": "/mnt/pi-coding-agent-import",
+                "mapSettings": true,
+                "sessionPersistenceMode": "bind",
+                "sessionStoragePath": "/mnt/pi-coding-agent-sessions"
+            }
+        },
+        "mounts": [
+            {
+                "source": "${localWorkspaceFolder}/.devcontainer/session-bind-data",
+                "target": "/mnt/pi-coding-agent-sessions",
+                "type": "bind"
+            }
+        ],
+        "remoteUser": "root"
+    },
+    "session_volume": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ghcr.io/devcontainers/features/common-utils:2": {
+                "installZsh": false,
+                "installOhMyZsh": false,
+                "upgradePackages": false,
+                "username": "vscode"
+            },
+            "ghcr.io/devcontainers/features/node:2": {
+                "version": "lts"
+            },
+            "pi-coding-agent": {
+                "sessionPersistenceMode": "volume"
+            }
+        },
+        "remoteUser": "vscode"
+    }
+}
