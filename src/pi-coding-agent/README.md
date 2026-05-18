@@ -13,7 +13,7 @@ This feature currently supports Debian and Ubuntu based images. Node.js, npm, an
     "ghcr.io/devcontainers/features/node:2": {
         "version": "lts"
     },
-    "ghcr.io/rodribus/devcontainer-features/pi-coding-agent:1": {
+    "ghcr.io/rodribus/devcontainer-features/pi-coding-agent:0": {
         "version": "latest"
     }
 }
