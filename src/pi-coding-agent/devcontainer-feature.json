@@ -1,7 +1,7 @@
 {
     "name": "Pi Coding Agent",
     "id": "pi-coding-agent",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "documentationURL": "https://github.com/RodriBus/devcontainer-features/tree/main/src/pi-coding-agent",
     "description": "Installs Pi with npm and optionally synchronizes selected Pi configuration into the dev container at startup.",
     "mounts": [
@@ -99,6 +99,7 @@
     "postStartCommand": "/usr/local/share/pi-coding-agent-feature/post-start.sh",
     "installsAfter": [
         "ghcr.io/devcontainers/features/common-utils",
-        "ghcr.io/devcontainers/features/node"
+        "ghcr.io/devcontainers/features/node",
+        "ghcr.io/stu-bell/devcontainer-features/node"
     ]
 }
